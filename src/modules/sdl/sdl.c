@@ -162,6 +162,12 @@ void read_waveform_file(GUI *gui, char *name, int waveform_index) {
         index++;
     }
 
+    while (index < WAVETABLE_SAMPLERATE) {
+        gui->waveforms[waveform_index]->waveform[index] = 0.0;
+
+        index++;
+    }
+
     fclose(file);
 }
 
